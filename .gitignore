@@ -1,0 +1,17 @@
+.venv/
+.venv-model/
+/data/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+node_modules/
+dashboard/dist/
+
+# Model weights stay out of git; data.yaml is kept
+*.pt
+*.onnx
+*.engine
+*.task

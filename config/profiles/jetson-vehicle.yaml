@@ -1,0 +1,8 @@
+# Jetson in a vehicle: real devices only. Nothing here is simulated.
+# Only cameras have drivers so far. Without drivers for the other sensors and outputs
+# there is NO position, NO crash detection, NO radar and NO audible warning.
+simulation: false
+
+sensors:
+  road_camera: {driver: opencv.webcam, rate_hz: 15, options: {index: 0}}
+  driver_camera: {driver: opencv.webcam, rate_hz: 10, options: {index: 1}}

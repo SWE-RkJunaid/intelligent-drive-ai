@@ -1,0 +1,8 @@
+# Road camera, then driver camera. Starting fails if a device is missing.
+services:
+  drive:
+    devices:
+      - ${IDAI_ROAD_DEVICE:-/dev/video0}:/dev/video0
+      - ${IDAI_DRIVER_DEVICE:-/dev/video1}:/dev/video1
+    group_add:
+      - video

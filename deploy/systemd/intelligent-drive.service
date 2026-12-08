@@ -1,0 +1,18 @@
+# Starts the container at boot. No network is required.
+[Unit]
+Description=Intelligent Drive AI (advisory only)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/intelligent-drive-ai/deploy/docker
+EnvironmentFile=/etc/intelligent-drive/env
+ExecStart=/usr/bin/docker compose -f compose.yaml -f compose.cameras.yaml up --no-build
+ExecStop=/usr/bin/docker compose -f compose.yaml -f compose.cameras.yaml down
+Restart=always
+RestartSec=5
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+# Runtime only. No PyTorch here (see Phase 3).
+# Pins must stay installable on Python 3.10 (JetPack 6).
+alembic==1.20.1
+fastapi==0.162.5
+numpy==2.2.6
+onnxruntime==1.23.2
+mediapipe==1.3.0
+opencv-contrib-python==4.14.0.94
+pydantic==2.14.4
+PyYAML==6.0.4
+SQLAlchemy==2.0.59
+uvicorn==0.54.0
+websockets==16.1.1

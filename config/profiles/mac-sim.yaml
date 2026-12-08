@@ -1,0 +1,16 @@
+# MacBook development with every sensor simulated.
+simulation: true
+
+sensors:
+  road_camera: {driver: simulated.camera, rate_hz: 15}
+  driver_camera: {driver: simulated.camera, rate_hz: 10}
+  radar: {driver: simulated.radar, rate_hz: 10}
+  gps: {driver: simulated.gps, rate_hz: 5}
+  imu: {driver: simulated.imu, rate_hz: 100}
+  obd: {driver: simulated.obd, rate_hz: 10}
+  microphone: {driver: simulated.microphone, rate_hz: 20}
+
+outputs:
+  buzzer: {driver: simulated.buzzer}
+  display: {driver: simulated.display}
+  haptic: {driver: simulated.haptic}

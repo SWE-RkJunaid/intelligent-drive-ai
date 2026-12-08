@@ -1,0 +1,18 @@
+# Like mac-sim, but the built-in webcam is the real driver camera.
+# For a recorded road video instead of the drawn scene, use:
+#   road_camera: {driver: opencv.video_file, rate_hz: 15, options: {path: data/media/road.mp4}}
+simulation: true
+
+sensors:
+  road_camera: {driver: simulated.camera, rate_hz: 15}
+  driver_camera: {driver: opencv.webcam, rate_hz: 10, options: {index: 0}}
+  radar: {driver: simulated.radar, rate_hz: 10}
+  gps: {driver: simulated.gps, rate_hz: 5}
+  imu: {driver: simulated.imu, rate_hz: 100}
+  obd: {driver: simulated.obd, rate_hz: 10}
+  microphone: {driver: simulated.microphone, rate_hz: 20}
+
+outputs:
+  buzzer: {driver: simulated.buzzer}
+  display: {driver: simulated.display}
+  haptic: {driver: simulated.haptic}

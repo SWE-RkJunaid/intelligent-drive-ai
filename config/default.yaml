@@ -1,0 +1,72 @@
+# Base settings. A profile in config/profiles/ overrides these.
+vehicle:
+  id: IDAI-DEV-001
+
+server:
+  host: 127.0.0.1
+  port: 8010
+
+storage:
+  data_dir: data          # relative to the repository root
+  database: idai.db
+
+logging:
+  level: INFO
+
+vision:
+  backend: onnx           # onnx | pt | tensorrt
+  onnx: models/vehicle_detection/best.onnx
+  pt: models/vehicle_detection/best.pt
+  engine: models/vehicle_detection/best.engine
+  data: models/vehicle_detection/data.yaml
+  imgsz: 512
+  conf: 0.314
+  resize: stretch         # as the training images were prepared
+  provider: cpu           # cpu | cuda (ONNX backend only)
+  threads: 4              # CPU threads for ONNX; lower the road camera rate_hz to save more
+
+camera:                    # the road camera
+  horizontal_fov_deg: 70   # change to your lens; then set calibrated: true
+  calibrated: false
+  height_m: 1.3
+  horizon_ratio: 0.45
+  roi: [0.0, 0.0, 1.0, 1.0]   # area searched for vehicles: left, top, right, bottom (0..1)
+  max_box_width: 1.0          # below 1.0 ignores boxes nearly as wide as that area (see README)
+
+collision:
+  corridor_half_width_m: 1.8
+  ttc_caution_s: 4.0
+  ttc_warning_s: 2.5
+  ttc_critical_s: 1.5
+  object_heights_m: {BIKE: 1.5, BUS: 3.0, CAR: 1.5, MAN: 1.7, TRUCK: 3.0}  # BIKE with rider
+
+dms:
+  model: models/driver_monitoring/face_landmarker.task
+
+hazards:
+  impact_g: 0.8            # vertical jolt that counts as a road impact
+  merge_radius_m: 15
+
+crash:                     # starting values, not validated against real crashes
+  impact_g: 4.0            # required, confirmed by a speed drop or a loud noise
+  severe_g: 8.0            # enough on its own
+  speed_drop_kmh: 20
+  audio_peak: 0.9          # 0 to 1
+  window_s: 2.0
+  countdown_s: 15          # time to cancel before the SOS goes
+
+services:                  # nearest hospitals and police; only the position is sent
+  provider: overpass       # overpass | off
+  url: https://overpass-api.de/api/interpreter
+  radius_m: [5000, 20000]
+  timeout_s: 8
+  per_kind: 3
+  fallback_file: config/emergency_services.yaml   # optional, your own list
+
+blackbox:
+  fps: 10
+  pre_s: 30
+  post_s: 15
+  max_gb: 2                # crash clips are never deleted automatically
+  cooldown_s: 60
+  telemetry_days: 7

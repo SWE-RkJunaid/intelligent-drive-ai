@@ -1,0 +1,27 @@
+{
+  "exported_at": "2026-12-07T17:54:59+00:00",
+  "ultralytics": "8.4.230",
+  "architecture": "yolo11s.yaml",
+  "trained_imgsz": 640,
+  "trained_epochs": 10,
+  "export": {
+    "imgsz": 512,
+    "nms": true,
+    "simplify": true,
+    "conf": 0.25,
+    "iou": 0.45,
+    "max_det": 100
+  },
+  "names": [
+    "BIKE",
+    "BUS",
+    "CAR",
+    "MAN",
+    "TRUCK"
+  ],
+  "sha256": {
+    "best.pt": "70eb76585c5aae51d3c7cacad41600802a72633331481900af1c2dc328785fb9",
+    "data.yaml": "3d89c950af830c0a732a4ae6e524868082e33283888060b5c02b1f54cf875ccc",
+    "best.onnx": "c190b1b25d453de23828504b2a7ade38fd4340abdba444a14a7caace1dcd1293"
+  }
+}

@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 5
+names: ['BIKE', 'BUS', 'CAR', 'MAN', 'TRUCK']
+
+roboflow:
+  workspace: rks-workspace-pbwng
+  project: highwaysafetyai-detection
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/rks-workspace-pbwng/highwaysafetyai-detection/dataset/2
