@@ -15,3 +15,8 @@ dashboard/dist/
 *.onnx
 *.engine
 *.task
+*.mp4
+.venv/
+.venv-model/
+__pycache__/
+.DS_Store
